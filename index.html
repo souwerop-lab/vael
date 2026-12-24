@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vael — niche eau de parfum, Discovery Set $24</title>
+<!--seo-->
+<meta name="description" content="Vael makes eaux de parfum in batches of 800. Try every scent in the $24 Discovery Set; the price comes off your first 50 ml bottle. Demo project, fictional brand.">
+<link rel="canonical" href="https://souwerop-lab.github.io/vael/">
+<meta property="og:url" content="https://souwerop-lab.github.io/vael/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Vael">
+<meta property="og:title" content="Vael — eau de parfum">
+<meta property="og:description" content="Vael makes eaux de parfum in batches of 800. Try every scent in the $24 Discovery Set; the price comes off your first 50 ml bottle. Demo project, fictional brand.">
+<meta property="og:image" content="https://souwerop-lab.github.io/vael/assets/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cde0c6">
+
+<!--/seo-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121a16'/%3E%3Cpath d='M9 10l7 13 7-13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/HankenGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("gl-try")</script>
+<link rel="stylesheet" href="assets/css/style.css?v=f23">
+</head>
+<body data-scent="green-salt">
+<a class="skip" href="#scents">Skip to the scents</a>
+<canvas id="film" aria-hidden="true"></canvas>
+<div class="loader" id="loader" role="status" aria-live="polite"><span class="loader-logo">VAEL</span><span class="loader-bar"><i id="loaderBar"></i></span><span class="loader-t" id="loaderT">Loading the film</span></div>
+<div class="prog" id="prog" aria-hidden="true"><i id="progBar"></i></div>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Vael, back to top">VAEL</a>
+  <nav class="nav" id="mainNav" aria-label="Main">
+    <a href="#anatomy">How it is made</a>
+    <a href="#notes">Notes</a>
+    <a href="#scents">Scents</a>
+    <a href="#set">Discovery Set</a>
+  </nav>
+  <div class="tools">
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i><i></i></button>
+    <button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span>Cart</span><b id="cartCount" aria-live="polite">0</b>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. Hero -->
+  <section class="hero track" id="hero" data-len="1.6" data-len-m="1.4">
+   <div class="stick">
+    <div class="hero-copy">
+      <h1 id="heroTitle"><span class="ln">Eaux de&nbsp;parfum,</span> <span class="ln">bottled&nbsp;in&nbsp;batches</span> <span class="ln">of&nbsp;800</span></h1>
+      <div class="hero-l">
+        <p class="lead">The Discovery Set has all three scents for $24, and that $24 comes off your first 50&nbsp;ml bottle.</p>
+        <div class="cta-row">
+          <button class="btn primary" type="button" data-add="set">Add Discovery Set · $24</button>
+          <a class="textlink" href="#scents">Shop 50&nbsp;ml · $148</a>
+        </div>
+      </div>
+      <div class="hero-r">
+        <div class="swatches" role="group" aria-label="Choose a scent">
+          <button type="button" class="sw" data-pick="green-salt" aria-pressed="true"><i></i>Green Salt</button>
+          <button type="button" class="sw" data-pick="rose-static" aria-pressed="false"><i></i>Rose&nbsp;Static</button>
+          <button type="button" class="sw" data-pick="cold-iris" aria-pressed="false"><i></i>Cold Iris</button>
+        </div>
+      </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- 2. Anatomy: the bottle turns, the cap comes off, it comes apart -->
+  <section class="track" id="anatomy" data-len="3.2" data-len-m="2.2" aria-label="How the bottle is made">
+    <div class="stick">
+      <div class="copy">
+        <h2>Each part is&nbsp;replaceable.</h2>
+        <p>The cap, atomizer, glass and label come from four suppliers and can each be replaced or recycled on their own.</p>
+        <ol class="parts" id="parts">
+          <li data-part="cap"><b>Cap</b><span>Anodized aluminium, 28&nbsp;g</span></li>
+          <li data-part="atomizer"><b>Atomizer</b><span>Crimp-free, 0.09&nbsp;ml per spray</span></li>
+          <li data-part="glass"><b>Glass</b><span>Clear, 3.2&nbsp;mm walls, 50&nbsp;ml</span></li>
+          <li data-part="label"><b>Label</b><span>Recycled paper, no foil</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Notes: ingredients arrive around the bottle -->
+  <section class="track" id="notes" data-len="3.4" data-len-m="2.2" aria-label="What each scent is made of">
+    <div class="stick">
+      <div class="copy">
+        <div class="head">
+          <h2>What <span id="notesName">Green Salt</span> is made of</h2>
+          <p id="notesLead">Real ingredients, in the order you smell them.</p>
+        </div>
+        <ol class="tiers" id="tiers">
+          <li data-tier="top"><em>First 15 minutes</em><h3>Top</h3><p id="nTop"></p></li>
+          <li data-tier="heart"><em>The next 3 hours</em><h3>Heart</h3><p id="nHeart"></p></li>
+          <li data-tier="base"><em>The&nbsp;rest of&nbsp;the&nbsp;day</em><h3>Base</h3><p id="nBase"></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The three scents -->
+  <section class="scents track" id="scents" data-len="1.7" data-len-m="1.3">
+   <div class="stick">
+    <div class="wrap">
+      <h2>Vael scents</h2>
+      <div class="cards" id="cards">
+        <article class="card" data-scent="green-salt">
+          <h3>Green Salt</h3>
+          <p class="card-desc">Bergamot, fig leaf and cedar. Clean, a&nbsp;little salty, dry at the end.</p>
+          <a class="card-more" href="green-salt.html">Notes and details</a>
+          <p class="card-notes">Bergamot · Fig leaf · Cedar</p>
+          <div class="card-buy"><span>50&nbsp;ml · $148</span><button type="button" class="btn small" data-add="green-salt">Add to cart</button></div>
+        </article>
+        <article class="card" data-scent="rose-static">
+          <h3>Rose&nbsp;Static</h3>
+          <p class="card-desc">Pink pepper, Turkish rose and&nbsp;labdanum. Sharp at&nbsp;first, then soft and&nbsp;resinous.</p>
+          <a class="card-more" href="rose-static.html">Notes and details</a>
+          <p class="card-notes">Pink pepper · Rose · Labdanum</p>
+          <div class="card-buy"><span>50&nbsp;ml · $148</span><button type="button" class="btn small" data-add="rose-static">Add to cart</button></div>
+        </article>
+        <article class="card" data-scent="cold-iris">
+          <h3>Cold Iris</h3>
+          <p class="card-desc">Juniper, orris root and cedar. Cool, powdery and&nbsp;quiet on skin.</p>
+          <a class="card-more" href="cold-iris.html">Notes and details</a>
+          <p class="card-notes">Juniper · Iris · Cedar</p>
+          <div class="card-buy"><span>50&nbsp;ml · $148</span><button type="button" class="btn small" data-add="cold-iris">Add to cart</button></div>
+        </article>
+      </div>
+    </div>
+   </div>
+  </section>
+
+  <!-- 5. Discovery set -->
+  <section class="set" id="set">
+    <div class="wrap set-grid">
+      <div class="set-copy">
+        <h2>Not sure yet? Try every scent for $24</h2>
+        <p>Three 2&nbsp;ml vials, one of each scent, about 22 sprays each. The $24 comes off your first 50&nbsp;ml bottle, so you get the $24 back if&nbsp;you&nbsp;buy a bottle.</p>
+        <ul class="facts">
+          <li><b>3 × 2 ml</b><span>Green&nbsp;Salt, Rose&nbsp;Static, Cold&nbsp;Iris</span></li>
+          <li><b>$24</b><span>credited to&nbsp;a&nbsp;50&nbsp;ml&nbsp;bottle</span></li>
+          <li><b>2 days</b><span>to ship, sealed sets returnable for 30 days</span></li>
+        </ul>
+        <button class="btn primary" type="button" data-add="set">Add Discovery Set · $24</button>
+      </div>
+      <div class="set-stage" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid f4">
+    <div class="foot-brand">
+      <a class="logo" href="index.html">VAEL</a>
+      <p>Eaux de&nbsp;parfum, bottled in&nbsp;batches of&nbsp;800.</p>
+    </div>
+    <nav aria-label="Shop">
+      <p class="foot-h">Shop</p>
+      <ul>
+        <li><a href="green-salt.html">Green Salt</a></li>
+        <li><a href="rose-static.html">Rose Static</a></li>
+        <li><a href="cold-iris.html">Cold Iris</a></li>
+        <li><a href="discovery-set.html">Discovery Set</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <p class="foot-h">Company</p>
+      <ul>
+        <li><a href="about.html">How it is made</a></li>
+        <li><a href="shipping.html">Shipping &amp; returns</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Legal">
+      <p class="foot-h">Legal</p>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="wrap foot-demo">Demo project. Vael is a fictional brand; the cart does not take payments.</p>
+</footer>
+
+<div class="dock" id="dock" aria-label="Quick buy">
+  <div class="dock-sw" role="group" aria-label="Choose a scent">
+    <button type="button" class="dot" data-pick="green-salt" aria-label="Green Salt" aria-pressed="true"></button>
+    <button type="button" class="dot" data-pick="rose-static" aria-label="Rose Static" aria-pressed="false"></button>
+    <button type="button" class="dot" data-pick="cold-iris" aria-label="Cold Iris" aria-pressed="false"></button>
+  </div>
+  <span class="dock-name" id="dockName">Green Salt</span>
+  <button class="btn primary small" type="button" data-add="set" aria-label="Add Discovery Set, $24">Add set · $24</button>
+</div>
+
+<div class="veil" id="veil" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Cart" aria-hidden="true" data-lenis-prevent>
+  <div class="drawer-head"><h2>Your cart</h2><button type="button" class="x" id="cartClose" aria-label="Close cart">×</button></div>
+  <ul class="lines" id="lines"></ul>
+  <p class="empty" id="empty">Nothing here yet. The Discovery Set is a good start.</p>
+  <div class="drawer-foot">
+    <div class="sub"><span>Subtotal</span><b id="subtotal">$0</b></div>
+    <p class="ship" id="creditNote" hidden></p>
+    <p class="ship" id="shipNote">Free shipping on orders of $75 or more.</p>
+    <button type="button" class="btn primary wide" id="checkout">Checkout</button>
+    <p class="demo" id="demoNote" role="status"></p>
+  </div>
+</aside>
+
+<script defer src="assets/js/lenis.min.js?v=my1dq5j5"></script>
+<script type="module" src="assets/js/app.js?v=f36"></script>
+</body>
+</html>

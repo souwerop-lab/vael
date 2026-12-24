@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout | Vael</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Demo checkout for the Vael store. Payment is disabled and nothing is sent.">
+<meta name="theme-color" content="#cde0c6">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://souwerop-lab.github.io/vael/checkout.html">
+<meta property="og:site_name" content="Vael">
+<meta property="og:title" content="Checkout | Vael">
+<meta property="og:description" content="Demo checkout for the Vael store. Payment is disabled and nothing is sent.">
+<meta property="og:image" content="https://souwerop-lab.github.io/vael/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121a16'/%3E%3Cpath d='M9 10l7 13 7-13' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/Jost-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/HankenGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=f23">
+<link rel="stylesheet" href="assets/css/shop.css?v=s5">
+</head>
+<body data-scent="green-salt" data-follow-scent="1">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Vael, home">VAEL</a>
+  <nav class="nav" id="mainNav" aria-label="Main">
+    <a href="about.html">How it is made</a>
+    <a href="index.html#notes">Notes</a>
+    <a href="index.html#scents">Scents</a>
+    <a href="discovery-set.html">Discovery Set</a>
+  </nav>
+  <div class="tools">
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menu"><i></i><i></i></button>
+    <button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog" aria-controls="drawer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span>Cart</span><b id="cartCount" aria-live="polite">0</b>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<section class="checkout wrap" id="checkoutRoot">
+  <h1>Checkout</h1>
+  <p class="demo-banner" role="note">Demo store. Payment is disabled, and nothing you type here leaves this page.</p>
+  <div class="co-grid" id="coGrid">
+    <form id="coForm" class="co-form" novalidate>
+      <fieldset>
+        <legend>Contact</legend>
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="email-e" hidden></span></div>
+      </fieldset>
+      <fieldset>
+        <legend>Delivery address</legend>
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><span class="err" id="name-e" hidden></span></div>
+        <div class="field"><label for="addr">Address</label><input id="addr" name="addr" autocomplete="street-address" required><span class="err" id="addr-e" hidden></span></div>
+        <div class="row2">
+          <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required><span class="err" id="city-e" hidden></span></div>
+          <div class="field"><label for="zip">Postal code</label><input id="zip" name="zip" autocomplete="postal-code" inputmode="text" required><span class="err" id="zip-e" hidden></span></div>
+        </div>
+        <div class="field"><label for="country">Country</label>
+          <select id="country" name="country" autocomplete="country-name" required>
+            <option value="">Choose a country</option>
+            <option>United States</option><option>Canada</option><option>United Kingdom</option><option>Germany</option><option>France</option><option>Netherlands</option><option>Australia</option><option>Japan</option>
+          </select><span class="err" id="country-e" hidden></span></div>
+      </fieldset>
+      <fieldset>
+        <legend>Payment</legend>
+        <p class="pay-off">Payment is switched off in this demo. No card details are asked for.</p>
+      </fieldset>
+      <button class="btn primary wide" type="submit" id="placeBtn">Place demo order</button>
+    </form>
+    <aside class="co-sum" aria-label="Order summary">
+      <h2>Order summary</h2>
+      <div id="coEmptySum" hidden><p class="empty-sum">Your cart is empty.</p><a class="btn" href="discovery-set.html">See the Discovery Set</a></div>
+      <ul id="coLines" class="co-lines"></ul>
+      <dl class="totals" id="coTotals">
+        <div><dt>Subtotal</dt><dd id="coSub">$0</dd></div>
+        <div id="coCreditRow" hidden><dt>Discovery Set credit</dt><dd id="coCredit">−$0</dd></div>
+        <div><dt>Shipping</dt><dd id="coShip">$0</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="coTotal">$0</dd></div>
+      </dl>
+      <p class="fine" id="coShipNote">Free shipping on orders of $75 or more. Otherwise $6.</p>
+      <p class="fine">Ships in 2 business days. Unopened bottles can be returned within 30 days.</p>
+      <p><a class="textlink" href="shipping.html">Shipping &amp; returns</a></p>
+    </aside>
+  </div>
+  <div class="co-done" id="coDone" hidden tabindex="-1">
+    <h2>This is a demo. Payment is disabled and the order was not sent.</h2>
+    <p>Vael is a fictional brand. Nothing was charged, and nothing you typed was sent anywhere or saved. The cart stays in this browser until you empty it.</p>
+    <div class="buy">
+      <a class="btn primary" href="index.html">Back to the film</a>
+      <button class="btn" type="button" id="coClear">Empty the cart</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid f4">
+    <div class="foot-brand">
+      <a class="logo" href="index.html">VAEL</a>
+      <p>Eaux de&nbsp;parfum, bottled in&nbsp;batches of&nbsp;800.</p>
+    </div>
+    <nav aria-label="Shop">
+      <p class="foot-h">Shop</p>
+      <ul>
+        <li><a href="green-salt.html">Green Salt</a></li>
+        <li><a href="rose-static.html">Rose Static</a></li>
+        <li><a href="cold-iris.html">Cold Iris</a></li>
+        <li><a href="discovery-set.html">Discovery Set</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <p class="foot-h">Company</p>
+      <ul>
+        <li><a href="about.html">How it is made</a></li>
+        <li><a href="shipping.html">Shipping &amp; returns</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Legal">
+      <p class="foot-h">Legal</p>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="wrap foot-demo">Demo project. Vael is a fictional brand; the cart does not take payments.</p>
+</footer>
+
+<div class="veil" id="veil" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Cart" aria-hidden="true">
+  <div class="drawer-head"><h2>Your cart</h2><button type="button" class="x" id="cartClose" aria-label="Close cart">×</button></div>
+  <ul class="lines" id="lines"></ul>
+  <p class="empty" id="empty">Nothing here yet. The Discovery Set is a good start.</p>
+  <div class="drawer-foot">
+    <div class="sub"><span>Subtotal</span><b id="subtotal">$0</b></div>
+    <p class="ship" id="creditNote" hidden></p>
+    <p class="ship" id="shipNote">Free shipping on orders of $75 or more.</p>
+    <button type="button" class="btn primary wide" id="checkout">Checkout</button>
+    <p class="demo" id="demoNote" role="status"></p>
+  </div>
+</aside>
+<script src="assets/js/shop.js?v=s5"></script>
+</body>
+</html>
